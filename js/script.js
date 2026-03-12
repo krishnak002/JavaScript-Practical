@@ -12,7 +12,7 @@ if (form) {
         const productImage = document.querySelector("#product-image");
         const productDescription = document.querySelector("#product-description");
         const productPrice = document.querySelector("#product-price");
-
+    
         const product = {
             id: Date.now(),
             name: productName.value,
@@ -24,7 +24,6 @@ if (form) {
         products.push(product);
 
         localStorage.setItem("products", JSON.stringify(products));
-
         form.reset();
     });
 }
@@ -32,11 +31,9 @@ if (form) {
 const productContainer = document.querySelector(".row");
 
 function addToList(productList = products) {
-
     productContainer.innerHTML = "";
 
     productList.forEach((product) => {
-
         productContainer.innerHTML += `
     
     <div class="col-md-4 mb-4">
@@ -51,6 +48,8 @@ function addToList(productList = products) {
         </div>
       </div>
     </div>
+
+
     `;
     });
 }
@@ -61,10 +60,10 @@ if (productContainer) {
 }
 
 
+
 function deleteProduct(id) {
 
     products = products.filter((product) => product.id !== id);
-
     localStorage.setItem("products", JSON.stringify(products));
 
     addToList();
@@ -75,7 +74,6 @@ function editProduct(id) {
     const product = products.find((p) => p.id === id);
 
     localStorage.setItem("editProduct", JSON.stringify(product));
-
     window.location.href = "addproduct.html";
 
 }
@@ -92,7 +90,6 @@ if (editData && form) {
     form.addEventListener("submit", function (e) {
 
         e.preventDefault();
-
         products = products.map((product) => {
 
             if (product.id === editData.id) {
@@ -106,13 +103,11 @@ if (editData && form) {
                 };
 
             }
-
             return product;
 
         });
 
         localStorage.setItem("products", JSON.stringify(products));
-
         localStorage.removeItem("editProduct");
 
     });
@@ -122,7 +117,6 @@ if (editData && form) {
 const carousel = document.querySelector("#carouselExample");
 
 if (search) {
-
     search.addEventListener("input", function () {
 
         const value = search.value.toLowerCase();
@@ -132,7 +126,6 @@ if (search) {
         } else {
             carousel.style.display = "block";
         }
-
         const filteredProducts = products.filter((product) => {
             return product.name.toLowerCase().includes(value);
         });
